@@ -152,12 +152,10 @@ const TargetText = styled.div`
 
     strong {
         font-size: 32px;
-        font-weight: 800;
     }
 
     small {
         font-size: 16px;
-        font-weight: 700;
     }
 `;
 
@@ -168,7 +166,6 @@ const StopButton = styled(ButtonAnimation)`
     background: #E94949;
     color: white;
     font-size: 38px;
-    font-weight: 800;
     position: relative;
     padding-bottom: 10px;
     border: none;

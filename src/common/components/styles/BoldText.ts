@@ -1,7 +1,6 @@
 import styled from "styled-components";
 
 export const BoldText = styled.div`
-    font-weight: bold;
     font-size: 32px;
     color: #ffffff;
     text-align: center;

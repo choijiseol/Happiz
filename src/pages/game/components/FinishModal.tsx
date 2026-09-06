@@ -81,7 +81,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
                             }
                             <CoinWrapper gap={5} row center>
                                 <img src={`/assets/img/coin/${coin}.svg`} alt="coin" height={38}/>
-                                <Text fontSize={28} fontWeight={700} color={"#00496F"}>+{levelCoin}</Text>
+                                <Text fontSize={28} color={"#00496F"}>+{levelCoin}</Text>
                             </CoinWrapper>
                         </Flex>
                         <Flex onClick={onClickNextButton}>

@@ -84,7 +84,6 @@ const SaveButton = styled(ButtonAnimation)`
     border-radius: 10px;
     background-color: #ffffff;
     font-size: 18px;
-    font-weight: 600;
     color: #000000;
 `
 
@@ -93,7 +92,7 @@ function Coin({coin}: { coin: CoinType }) {
 
     return <CoinWrapper row verticalCenter>
         <img src={`/assets/img/coin/${coin}.svg`} alt="coin"/>
-        <Text fontSize={24} fontWeight={700} color={"#00496F"} style={{marginTop: 5}}>{money} $</Text>
+        <Text fontSize={24} color={"#00496F"} style={{marginTop: 5}}>{money} $</Text>
     </CoinWrapper>
 }
 

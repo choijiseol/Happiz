@@ -15,6 +15,5 @@ const Button = styled(ButtonAnimation)`
     background-color: #FFFFFF;
     
     font-size: 18px;
-    font-weight: 700;
     color: #00A9FF;
 `

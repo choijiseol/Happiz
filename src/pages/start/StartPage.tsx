@@ -271,7 +271,6 @@ const AnimatedMain = styled(Flex)`
 const Title = styled(Text)`
     color: #00496F;
     font-size: 16px;
-    font-weight: 700;
 `
 
 const StyledInput = styled.input`
@@ -280,7 +279,6 @@ const StyledInput = styled.input`
     height: 30px;
     text-align: center;
     font-size: 12px;
-    font-weight: 700;
     border: 5px solid rgba(0, 169, 255, 0.3);
     border-radius: 20px;
     background-color: rgba(255, 255, 255, 0.3);
@@ -294,13 +292,11 @@ const StyledInput = styled.input`
 
     &::placeholder {
         color: #00496F;
-        font-weight: 400;
     }
 `;
 
 const WarningMessage = styled(Text)`
     font-size: 12px;
-    font-weight: 600;
     color: #ea3535;
     position: absolute;
     bottom: -18px;

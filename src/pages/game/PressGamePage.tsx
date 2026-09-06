@@ -92,7 +92,7 @@ export default function PressGamePage() {
             <ContentArea center gap={100}>
                 <Flex center gap={40}>
                     <GameTimer timer={TIMER} start={start} stop={isClear !== "PLAY"} setEnd={setEnd}/>
-                    <Text fontSize={54} fontWeight={700}>{pressCount}</Text>
+                    <Text fontSize={54}>{pressCount}</Text>
                 </Flex>
                 <Flex center gap={24}>
                     <SpacebarButton $pressed={isKeyPressed} onClick={handlePress}>
@@ -125,7 +125,6 @@ const SpacebarButton = styled.button<{ $pressed: boolean }>`
     border-radius: 16px;
     box-shadow: ${({$pressed}) => $pressed ? "0 3px 0 #747474" : "0 8px 0 #747474"};
     font-size: 38px;
-    font-weight: 700;
     color: #747474;
     cursor: pointer;
     transform: ${({$pressed}) => $pressed ? "translateY(5px)" : "translateY(0)"};

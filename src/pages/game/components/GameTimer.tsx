@@ -81,6 +81,5 @@ const Pie = styled.div<{ percentage: number }>`
 const TimeText = styled.div`
     position: absolute;
     font-size: 24px;
-    font-weight: bold;
     color: white;
 `;

@@ -50,11 +50,11 @@ export default function SettingModal({setOpenSetting}: { setOpenSetting: (set: b
             <Flex gap={30}>
                 <Flex gap={10}>
                     <BlueWrapper gap={5}>
-                        <Text fontSize={12} fontWeight={400}>아이디</Text>
-                        <Text fontSize={20} fontWeight={700} color={"#000000"}>{nickname}</Text>
+                        <Text fontSize={12}>아이디</Text>
+                        <Text fontSize={20} color={"#000000"}>{nickname}</Text>
                     </BlueWrapper>
                     <BlueWrapper height={138}>
-                        <Text fontSize={12} fontWeight={400}>캐릭터</Text>
+                        <Text fontSize={12}>캐릭터</Text>
                         <Flex row verticalBottom horizontalCenter gap={36}>
                             <Flex center>
                                 <Tag center>현재 선택</Tag>
@@ -107,7 +107,6 @@ const Button = styled(ButtonAnimation)`
     background-color: #EAF9FD;
     color: #00496F;
     font-size: 18px;
-    font-weight: 700;
     cursor: pointer;
 `
 
@@ -117,6 +116,5 @@ const Tag = styled(Flex)`
     background-color: #48A9F8;
     border-radius: 100px;
     font-size: 8px;
-    font-weight: 400;
     color: #FFFFFF;
 `

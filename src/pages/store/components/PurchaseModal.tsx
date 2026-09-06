@@ -79,7 +79,7 @@ export default function PurchaseModal({selectedItem, store, setOpenPurchase}: {
         </ItemWrapper>
         <Flex gap={10} center>
             <PurchaseButton center canPurchase={canPurchase} onClick={onClickPurchase}>구매</PurchaseButton>
-            {!canPurchase && <Text fontSize={14} fontWeight={400} color={"#ffffff"}>돈이 부족해요.</Text>}
+            {!canPurchase && <Text fontSize={14} color={"#ffffff"}>돈이 부족해요.</Text>}
         </Flex>
     </Wrapper>
 }
@@ -107,7 +107,6 @@ const PriceWrapper = styled(Flex)`
     bottom: 0;
     background-color: #ffffff;
     font-size: 21px;
-    font-weight: 400;
     color: #000000;
 `
 
@@ -119,6 +118,5 @@ const PurchaseButton = styled(ButtonAnimation)<{ canPurchase: boolean }>`
     border-radius: 10px;
 
     font-size: 18px;
-    font-weight: 600;
     color: #000000;
 `

@@ -235,7 +235,6 @@ const Signboard = styled(Flex)`
     top: 65px;
 
     font-size: 32px;
-    font-weight: 700;
     color: #000000;
 `;
 
