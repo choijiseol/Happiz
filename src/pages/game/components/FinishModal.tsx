@@ -19,7 +19,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
     gameFinish: boolean,
     setStart: React.Dispatch<React.SetStateAction<boolean>>,
     setIsClear: React.Dispatch<React.SetStateAction<"CLEAR" | "PLAY" | "FALL">>,
-    gameType?: "color" | "picture" | "time",
+    gameType?: "color" | "picture" | "time" | "press",
 }) {
     const colorLevel = useSelector((state: RootState) => state.game.colorLevel);
     const pictureLevel = useSelector((state: RootState) => state.game.pictureLevel);
@@ -34,7 +34,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
             if (gameType === "picture") dispatch(setPictureLevel(pictureLevel + 1));
             else if (gameType === "color") dispatch(setColorLevel(colorLevel + 1));
         }
-        setStart(true);
+        if (gameType !== "press") setStart(true);
         setIsClear("PLAY");
     }
 
@@ -75,7 +75,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
                 </Flex>
                 : clear ? <Flex height={"100%"} gap={60} center>
                         <Flex gap={10} center>
-                            {gameType === "time"
+                            {gameType === "time" || gameType === "press"
                                 ? <BoldText>CLEAR!!</BoldText>
                                 : <BoldText>{(gameType === "picture" ? pictureLevel : colorLevel)}단계 CLEAR!!</BoldText>
                             }
@@ -85,7 +85,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
                             </CoinWrapper>
                         </Flex>
                         <Flex onClick={onClickNextButton}>
-                            <RoundButton text={gameType === "time" ? "다시하기" : "다음 단계"}/>
+                            <RoundButton text={gameType === "press" ? "다시 시작하기" : gameType === "time" ? "다시하기" : "다음 단계"}/>
                         </Flex>
                     </Flex>
                     : <></>
