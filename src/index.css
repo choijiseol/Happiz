@@ -1,3 +1,15 @@
+@font-face {
+    font-family: "MemomentKkukkukk";
+    src: url("/fonts/MemomentKkukkukk.ttf") format("truetype"),
+         url("/fonts/MemomentKkukkukk.otf") format("opentype");
+    font-weight: normal;
+    font-style: normal;
+}
+
+* {
+    font-family: "MemomentKkukkukk", sans-serif;
+}
+
 body {
     margin: 0;
     display: flex;

@@ -6,6 +6,7 @@ const Text = styled.span<{
     color?: string;
     center?: boolean;
 }>`
+    font-family: "MemomentKkukkukk", sans-serif;
     font-size: ${({fontSize}) => fontSize}px;
     font-weight: ${({fontWeight}) => fontWeight};
     color: ${({color}) => color};

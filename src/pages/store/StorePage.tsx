@@ -89,8 +89,11 @@ export default function StorePage() {
         <Header hasBefore hasCoin setOpenPurchase={(store === "main" || !openPurchase) ? null : setOpenPurchase}/>
         <GoDressWrapper>
             <Flex width={"100%"} style={{position: "relative"}} onClick={() => navigate('/store/weare')}>
+                <Text fontSize={24} style={{position: "absolute", bottom: 40, right: 190, zIndex: 2}}>
+                    옷입히기
+                </Text>
                 <img src={"/assets/img/store/speech-bubble.svg"} width={132}
-                     style={{position: "absolute", bottom: 20, right: 155}}/>
+                     style={{position: "absolute", bottom: 20, right: 155, zIndex: 1}}/>
                 <img src={`/assets/img/character/${character}1.svg`} height={203}
                      style={{position: "absolute", bottom: -60, right: 10}}/>
                 {wearingItem.head &&
@@ -99,7 +102,13 @@ export default function StorePage() {
                 }
                 {wearingItem.clothes &&
                     <img src={`/assets/img/store/wear/clothesWearing/${character}_${wearingItem.clothes}.svg`}
-                         style={{position: "absolute", bottom: clothesBottom, right: clothesRight, width: 87, zIndex: 1}}/>
+                         style={{
+                             position: "absolute",
+                             bottom: clothesBottom,
+                             right: clothesRight,
+                             width: 87,
+                             zIndex: 1
+                         }}/>
                 }
             </Flex>
         </GoDressWrapper>
@@ -113,19 +122,29 @@ export default function StorePage() {
                     {store === "main"
                         ? <Flex gap={10} height={"100%"}>
                             <Flex row gap={20}>
-                                <ButtonAnimation onClick={() => setStore("clothes")} style={{paddingTop: 5}}>
+                                <ButtonAnimation onClick={() => setStore("clothes")}
+                                                 style={{position: "relative", paddingTop: 5}}>
                                     <img src={"/assets/img/store/clothes_paper.svg"} alt={"옷"}/>
+                                    <Text color={"#00496F"}
+                                          style={{position: "absolute", bottom: 10, left: 46}}>옷</Text>
                                 </ButtonAnimation>
-                                <ButtonAnimation onClick={() => setStore("head")} style={{paddingTop: 5}}>
+                                <ButtonAnimation onClick={() => setStore("head")}
+                                                 style={{position: "relative", paddingTop: 5}}>
                                     <img src={"/assets/img/store/head_paper.svg"} alt={"머리 장식"}/>
+                                    <Text color={"#00496F"}
+                                          style={{position: "absolute", bottom: 10, left: 28}}>머리장식</Text>
                                 </ButtonAnimation>
                             </Flex>
                             <Flex row gap={20}>
-                                <ButtonAnimation onClick={() => setStore("accessories")}>
+                                <ButtonAnimation onClick={() => setStore("accessories")} style={{position: "relative"}}>
                                     <img src={"/assets/img/store/accessories_paper.svg"} alt={"액세서리"}/>
+                                    <Text color={"#00496F"}
+                                          style={{position: "absolute", bottom: 10, left: 29}}>액세서리</Text>
                                 </ButtonAnimation>
-                                <ButtonAnimation onClick={() => setStore("item")}>
+                                <ButtonAnimation onClick={() => setStore("item")} style={{position: "relative"}}>
                                     <img src={"/assets/img/store/item_paper.svg"} alt={"아이템"}/>
+                                    <Text color={"#00496F"}
+                                          style={{position: "absolute", bottom: 10, left: 35}}>아이템</Text>
                                 </ButtonAnimation>
                             </Flex>
                         </Flex>
@@ -215,7 +234,7 @@ const Signboard = styled(Flex)`
     height: 74px;
     top: 65px;
 
-    font-size: 24px;
+    font-size: 32px;
     font-weight: 700;
     color: #000000;
 `;
