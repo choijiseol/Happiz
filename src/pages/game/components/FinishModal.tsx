@@ -9,7 +9,7 @@ import * as React from "react";
 import Text from "../../../common/components/Text.tsx";
 import {useEffect} from "react";
 import {setMoney} from "../../../redux/userSlice.ts";
-import {setColorLevel, setPictureLevel} from "../../../redux/gameSlice.ts";
+import {setColorLevel, setPictureLevel, setPuzzleLevel} from "../../../redux/gameSlice.ts";
 import {useNavigate} from "react-router";
 
 export default function FinishModal({fall, clear, levelCoin, gameFinish, setStart, setIsClear, gameType = "color"}: {
@@ -19,10 +19,11 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
     gameFinish: boolean,
     setStart: React.Dispatch<React.SetStateAction<boolean>>,
     setIsClear: React.Dispatch<React.SetStateAction<"CLEAR" | "PLAY" | "FALL">>,
-    gameType?: "color" | "picture" | "time" | "press",
+    gameType?: "color" | "picture" | "time" | "press" | "puzzle",
 }) {
     const colorLevel = useSelector((state: RootState) => state.game.colorLevel);
     const pictureLevel = useSelector((state: RootState) => state.game.pictureLevel);
+    const puzzleLevel = useSelector((state: RootState) => state.game.puzzleLevel);
     const coin = useSelector((state: RootState) => state.user.coin);
     const money = useSelector((state: RootState) => state.user.money);
     const nickname = useSelector((state: RootState) => state.user.nickname);
@@ -32,6 +33,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
     const onClickNextButton = () => {
         if (clear) {
             if (gameType === "picture") dispatch(setPictureLevel(pictureLevel + 1));
+            else if (gameType === "puzzle") dispatch(setPuzzleLevel(puzzleLevel + 1));
             else if (gameType === "color") dispatch(setColorLevel(colorLevel + 1));
         }
         if (gameType !== "press") setStart(true);
@@ -60,11 +62,16 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
             ? <Flex height={"100%"} center gap={60}>
                 <BoldText>완벽 CLEAR!!!</BoldText>
                 <Flex onClick={() => {
-                    if (gameType === "picture") dispatch(setPictureLevel(1));
-                    else dispatch(setColorLevel(1));
-                    navigate(-1);
+                    if (gameType === "puzzle") {
+                        dispatch(setPuzzleLevel(1));
+                        setIsClear("PLAY");
+                    } else {
+                        if (gameType === "picture") dispatch(setPictureLevel(1));
+                        else dispatch(setColorLevel(1));
+                        navigate(-1);
+                    }
                 }}>
-                    <RoundButton text={"홈으로"}/>
+                    <RoundButton text={gameType === "puzzle" ? "다시 시작하기" : "홈으로"}/>
                 </Flex>
             </Flex>
             : fall ? <Flex height={"100%"} gap={60} center>
@@ -77,7 +84,7 @@ export default function FinishModal({fall, clear, levelCoin, gameFinish, setStar
                         <Flex gap={10} center>
                             {gameType === "time" || gameType === "press"
                                 ? <BoldText>CLEAR!!</BoldText>
-                                : <BoldText>{(gameType === "picture" ? pictureLevel : colorLevel)}단계 CLEAR!!</BoldText>
+                                : <BoldText>{(gameType === "picture" ? pictureLevel : gameType === "puzzle" ? puzzleLevel : colorLevel)}단계 CLEAR!!</BoldText>
                             }
                             <CoinWrapper gap={5} row center>
                                 <img src={`/assets/img/coin/${coin}.svg`} alt="coin" height={38}/>
